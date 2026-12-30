@@ -1,6 +1,6 @@
 # Draybels Díaz
 
-Soy chef de oficio. Hoy hago videos, páginas y automatizaciones con inteligencia artificial, y trabajo en remoto desde Santiago de Chile.
+Soy chef de oficio. Hoy uso la inteligencia artificial para llevar una idea completa, desde el plan hasta que funciona: páginas, automatizaciones, videos, sistemas de datos y bots en blockchain. Trabajo en remoto desde Santiago de Chile.
 
 Acá está el código de cuatro proyectos. Lo escribí con IA, con Claude sobre todo. Yo decido qué se construye, lo pruebo y descarto lo que no sirve.
 

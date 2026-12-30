@@ -1,5 +1,5 @@
 // Crea tu video: guion, puntaje de ganchos, dos fotos y cinco voces. Responde por líneas (NDJSON) a medida que termina cada paso.
-const TOPE_DIA = 8, TOPE_VISITA = 2;
+const TOPE_DIA = 40, TOPE_VISITA = 5;
 const TONOS = { cercano: ['cercano y cotidiano, como un audio a un amigo', 'selena'], elegante: ['sobrio y elegante, con pausas', 'celeste'], divertido: ['con humor seco, sin chistes malos', 'javier'] };
 const SIS = `Eres guionista de anuncios verticales de 15 segundos en español neutro, tuteando. Le hablas a quien podría COMPRAR el producto. Vendes sin que se note: partes de un momento que esa persona vive y el producto aparece como parte natural de ese momento.
 Prohibido: precios, porcentajes, plazos, garantías, testimonios, efectos sobre la salud ni el dolor, datos inventados del producto, signos de exclamación, emojis, y las palabras descubre, increíble, potencia, transforma, solución, calidad, perfecto, único.
@@ -48,7 +48,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const kd = 'd:' + dia, kv = 'v:' + b64(h).slice(0, 16);
   const [td, tv] = (await Promise.all([env.CUPO.get(kd), env.CUPO.get(kv)])).map(x => +x || 0);
   if (td >= TOPE_DIA) return mal('cupo-dia', 429);
-  if (tv >= TOPE_VISITA) return mal('cupo-visita', 429);
+  // El enlace privado salta el tope por persona, nunca el del día. En KV solo está la huella de la llave.
+  const huella = d.llave ? b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(d.llave).slice(0, 80)))) : '';
+  const privado = !!huella && huella === await env.CUPO.get('llave');
+  if (!privado && tv >= TOPE_VISITA) return mal('cupo-visita', 429);
   const ttl = { expirationTtl: 90000 };
   await Promise.all([env.CUPO.put(kd, String(td + 1), ttl), env.CUPO.put(kv, String(tv + 1), ttl)]);
 

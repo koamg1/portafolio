@@ -94,17 +94,17 @@ r.start(500);await toca(0,d);const i=setInterval(()=>{if(!fuente||ahora()>=P.tot
 $('fo').onchange=async e=>{const f=e.target.files[0];if(!f||!P||grabando)return;try{const i=new Image();i.src=URL.createObjectURL(f);await i.decode();frena();P={...P,im:[i,i],fo:[foco(i),foco(i)],pal:paleta(i)};muestra(P);$('av').textContent='Tu foto no se sube: se queda en tu navegador.'}catch{$('av').textContent='No pude abrir esa foto. Prueba con un JPG o PNG.'}};
 
 // Ejemplos ya hechos con este mismo motor
-const EJ=/*EJ*/[];const listos={};
+const EJ=[{"d": "/ej/0", "n": "Café en grano"}, {"d": "/ej/1", "n": "Zapatillas urbanas"}];const listos={};
 async function ejemplo(i,ver){const e=EJ[i];document.querySelectorAll('#ej button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));if(!listos[i]){const[r,...v]=await Promise.all([fetch(e.d+'/g.json').then(z=>z.json()),...[0,1,2,3,4].map(n=>fetch(`${e.d}/v${n}.mp3`).then(z=>z.arrayBuffer()))]);listos[i]=await arma({...r,fotos:[e.d+'/0.jpg',e.d+'/1.jpg'],voces:v})}muestra(listos[i]);if(ver)toca(0)}
 EJ.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=e.n;b.onclick=()=>{if(!grabando&&!ocupado)ejemplo(i,true)};$('ej').append(b)});
 if(EJ.length)document.fonts.load(fu(80)).then(()=>document.fonts.load('600 20px Figtree')).then(()=>ejemplo(0)).catch(()=>{});
 
 // Pedido a la IA, paso a paso
 let ocupado=false;const paso=(k,v)=>{const l=document.querySelector(`#pasos [data-p=${k}]`);l.className=v};
-const DICE={'cupo-dia':'Por hoy se acabó el cupo de IA. Vuelve mañana, o mira los ejemplos: están hechos con el mismo motor.','cupo-visita':'Ya hiciste tus dos videos de hoy. Mañana puedes hacer más.',producto:'Escribe qué vendes, con tres letras o más.'};
+const DICE={'cupo-dia':'Por hoy se acabó el cupo de IA. Vuelve mañana, o mira los ejemplos: están hechos con el mismo motor.','cupo-visita':'Ya hiciste tus cinco videos de hoy. Mañana puedes hacer más.',producto:'Escribe qué vendes, con tres letras o más.'};
 $('fc').onsubmit=async ev=>{ev.preventDefault();if(ocupado||grabando)return;const av=$('av');av.textContent='';if($('q').value.trim().length<3){av.textContent=DICE.producto;$('q').focus();return}
 audio().resume();ocupado=true;$('hz').disabled=true;$('hz').textContent='Haciendo tu video';$('pasos').hidden=false;['guion','foto','voz','arma'].forEach(k=>paso(k,''));paso('guion','va');const tono=$('to').value;
-try{const r=await fetch('/api/video',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({producto:$('q').value,publico:$('pu').value,tono})});if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(e.error||'x')}
+try{const r=await fetch('/api/video',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({producto:$('q').value,publico:$('pu').value,tono,llave:(location.hash.match(/^#llave=([\w-]+)$/)||[])[1]})});if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(e.error||'x')}
 const g={tono,fotos:[],voces:[]},l=r.body.pipeThrough(new TextDecoderStream()).getReader();let b='',fin=false;for(;;){const{done,value}=await l.read();b+=value||'';const ps=b.split('\n');b=ps.pop();for(const z of ps){if(!z)continue;const m=JSON.parse(z);if(m.p==='no')throw Error('no');if(m.p==='error')throw Error('ia');if(m.p==='guion'){Object.assign(g,m);paso('guion','ya');paso('foto','va');paso('voz','va');$('vg').textContent='«'+m.ganchos[0].t+'»'}
 if(m.p==='foto'){g.fotos[m.i]='data:image/jpeg;base64,'+m.d;if(g.fotos[0]&&g.fotos[1])paso('foto','ya')}if(m.p==='voz'){g.voces[m.i]=bin(m.d).buffer;if([0,1,2,3,4].every(n=>g.voces[n]))paso('voz','ya')}if(m.p==='fin')fin=true}if(done)break}
 if(!fin)throw Error('ia');paso('arma','va');const p=await arma(g);paso('arma','ya');document.querySelectorAll('#ej button').forEach(z=>z.setAttribute('aria-pressed',false));muestra(p,innerWidth<900);toca(0);av.textContent='Quedó listo. Descárgalo o cámbiale la foto por una tuya.'}
