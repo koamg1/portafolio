@@ -1,6 +1,6 @@
 # El cerebro
 
-[Recorrerlo en vivo](https://koam-portafolio.pages.dev/cerebro)
+[Recorrerlo en vivo](https://portafolio.koamstudio.com/cerebro)
 
 ![Precio de Bitcoin con el estado del mercado de cada semana](../imagenes/semaforo.jpg)
 

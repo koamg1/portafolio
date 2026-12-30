@@ -1,6 +1,6 @@
 # Bots de préstamo relámpago
 
-[Probar el simulador](https://koam-portafolio.pages.dev/bots)
+[Probar el simulador](https://portafolio.koamstudio.com/bots)
 
 | Archivo | Qué hace |
 |---|---|
