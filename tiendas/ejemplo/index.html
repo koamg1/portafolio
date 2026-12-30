@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raíz y Maceta</title>
+<style>
+:root{--f:#f4f1e8;--t:#1e2a20;--a:#d9622b;--s:#111111}*{box-sizing:border-box;margin:0}body{background:var(--f);color:var(--t);font:17px/1.45 system-ui,sans-serif;padding-bottom:110px}
+.w{max-width:1080px;margin:auto;padding:0 20px}header{background:var(--t);color:var(--f);padding:56px 0}h1{font-size:clamp(40px,8vw,84px);line-height:.95;letter-spacing:-.03em}header p{margin-top:14px;font-size:20px}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}.f button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--t);background:none;color:var(--t);font:600 16px system-ui;cursor:pointer}.f [aria-pressed=true]{background:var(--t);color:var(--f)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:26px 20px}.p b{display:block;margin-top:12px;font-size:19px}.p .i{display:grid;place-items:center;height:190px;border-radius:18px;background:color-mix(in srgb,var(--t) 9%,var(--f));font-size:84px}
+.l{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.l button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--a);color:var(--s);font:700 16px system-ui;cursor:pointer}.l button:disabled{background:none;color:inherit;opacity:.7;cursor:default}
+#c{position:fixed;inset:auto 0 0;background:var(--t);color:var(--f);padding:14px 0}#c .w{display:flex;justify-content:space-between;align-items:center;gap:16px}#c a{background:var(--a);color:var(--s);padding:13px 22px;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap}:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+</style></head><body>
+<header><div class="w"><h1>Raíz y Maceta</h1><p>Plantas que aguantan tu ritmo</p></div></header>
+<main class="w"><div class="f" id="f" role="group" aria-label="Categorías"></div><div class="g" id="g"></div></main>
+<div id="c" hidden><div class="w"><span id="r" aria-live="polite"></span><a id="p" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></div>
+<script>
+const P=[{"nombre": "Potus en maceta", "precio": 8990, "categoria": "Interior", "emoji": "🪴", "stock": 12}, {"nombre": "Suculenta mini", "precio": 3490, "categoria": "Interior", "emoji": "🌵", "stock": 30}, {"nombre": "Lavanda", "precio": 5990, "categoria": "Terraza", "emoji": "🪻", "stock": 8}, {"nombre": "Girasol en brote", "precio": 4500, "categoria": "Terraza", "emoji": "🌻", "stock": 0}, {"nombre": "Maceta de greda", "precio": 6990, "categoria": "Macetas", "emoji": "🏺", "stock": 15}, {"nombre": "Tierra de hoja 5 L", "precio": 3990, "categoria": "Macetas", "emoji": "🟤", "stock": 20}],car=new Map,$=i=>document.getElementById(i),clp=n=>'$'+n.toLocaleString('es-CL');
+const cat=['Todo',...new Set(P.map(p=>p.categoria))];
+function ver(k){$('f').replaceChildren(...cat.map(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c===k);b.onclick=()=>ver(c);return b}));
+$('g').replaceChildren(...P.filter(p=>k==='Todo'||p.categoria===k).map(p=>{const d=document.createElement('article');d.className='p';d.innerHTML='<div class="i" aria-hidden="true"></div><b></b><div class="l"><span></span><button></button></div>';d.children[0].textContent=p.emoji;d.children[1].textContent=p.nombre;const[s,b]=d.children[2].children;s.textContent=clp(p.precio);b.textContent=p.stock?'Agregar':'Agotado';b.disabled=!p.stock;b.setAttribute('aria-label',b.textContent+' '+p.nombre);b.onclick=()=>{car.set(p,Math.min((car.get(p)||0)+1,p.stock));pinta()};return d}))}
+function pinta(){const L=[...car],n=L.reduce((a,x)=>a+x[1],0),t=L.reduce((a,x)=>a+x[0].precio*x[1],0);$('c').hidden=!n;$('r').textContent=n+(n===1?' producto, ':' productos, ')+clp(t);
+$('p').href='https://wa.me/56900000000?text='+encodeURIComponent('Hola, quiero pedir:\n'+L.map(([p,q])=>`${q} x ${p.nombre} (${clp(p.precio*q)})`).join('\n')+'\nTotal: '+clp(t))}
+ver('Todo');
+</script></body></html>

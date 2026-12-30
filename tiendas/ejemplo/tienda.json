@@ -1,0 +1,14 @@
+{
+  "nombre": "Raíz y Maceta",
+  "frase": "Plantas que aguantan tu ritmo",
+  "whatsapp": "56900000000",
+  "colores": {"fondo": "#f4f1e8", "tinta": "#1e2a20", "acento": "#d9622b"},
+  "productos": [
+    {"nombre": "Potus en maceta", "precio": 8990, "categoria": "Interior", "emoji": "🪴", "stock": 12},
+    {"nombre": "Suculenta mini", "precio": 3490, "categoria": "Interior", "emoji": "🌵", "stock": 30},
+    {"nombre": "Lavanda", "precio": 5990, "categoria": "Terraza", "emoji": "🪻", "stock": 8},
+    {"nombre": "Girasol en brote", "precio": 4500, "categoria": "Terraza", "emoji": "🌻", "stock": 0},
+    {"nombre": "Maceta de greda", "precio": 6990, "categoria": "Macetas", "emoji": "🏺", "stock": 15},
+    {"nombre": "Tierra de hoja 5 L", "precio": 3990, "categoria": "Macetas", "emoji": "🟤", "stock": 20}
+  ]
+}
